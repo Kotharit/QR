@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Advanced QR Code Generator</title>
+</head>
+<body>
+    <div class="background-animation"></div> <!-- Dynamic background -->
+
+    <div class="container">
+        <div class="input-section">
+            <h1 class="app-title">QR Code Generator</h1>
+
+            <div class="input-group">
+                <label for="qr-text">Text or URL</label>
+                <input type="text" placeholder="e.g., Your Website URL or Text" id="qr-text" autofocus>
+                <p class="error-message" id="inputError"></p>
+            </div>
+
+            <div class="input-group">
+                <label for="input-slider">Size: <span id="sliderValue">300x300</span></label>
+                <input type="range" min="100" max="800" value="300" step="50" id="input-slider">
+            </div>
+
+            <div class="color-picker-group">
+                <div class="input-group">
+                    <label for="foregroundColor">Foreground Color</label>
+                    <input type="color" id="foregroundColor" value="#000000">
+                </div>
+                <div class="input-group">
+                    <label for="backgroundColor">Background Color</label>
+                    <input type="color" id="backgroundColor" value="#ffffff">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Error Correction Level</label>
+                <div class="error-correction-options">
+                    <button class="ec-option active" data-level="L">L</button>
+                    <button class="ec-option" data-level="M">M</button>
+                    <button class="ec-option" data-level="Q">Q</button>
+                    <button class="ec-option" data-level="H">H</button>
+                </div>
+            </div>
+            
+            <button type="button" class="generate-btn" id="generateBtn">Generate QR Code</button>
+        </div>
+
+        <div class="output-section">
+            <div class="qr-body" id="qr-code-container">
+                <p class="placeholder-text">Your QR Code will appear here.</p>
+            </div>
+            <div class="qr-footer">
+                <div class="download-options">
+                    <input type="text" id="filenameInput" placeholder="QR_Code" value="QR_Code">
+                    <select id="downloadFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPG</option>
+                    </select>
+                </div>
+                <button type="button" class="download-btn" id="downloadBtn"><i class="fas fa-download"></i> Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
